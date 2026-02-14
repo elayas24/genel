@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>🌻 Ramo de Girasoles - San Valentín 🌻</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #FFB6C1 0%, #FF69B4 100%);
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            position: fixed;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Corazones flotantes de fondo */
+        .floating-hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .heart {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.3);
+            font-size: clamp(16px, 4vw, 20px);
+            animation: floatHeart 4s ease-in-out infinite;
+        }
+
+        @keyframes floatHeart {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(10deg);
+            }
+        }
+
+        .container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Contenedor de mensajes */
+        .messages-container {
+            position: absolute;
+            top: clamp(10px, 3vh, 30px);
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: clamp(5px, 1vh, 10px);
+            z-index: 100;
+            width: 100%;
+            pointer-events: none;
+        }
+
+        /* Primera línea del mensaje */
+        .valentine-message-line1 {
+            text-align: center;
+            color: white;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            font-size: clamp(1.3rem, 4.5vw, 2.5rem);
+            font-weight: bold;
+            background: rgba(255,105,180,0.4);
+            padding: clamp(6px, 1.5vh, 15px) clamp(15px, 4vw, 40px);
+            border-radius: 60px;
+            backdrop-filter: blur(8px);
+            border: 2px solid rgba(255,255,255,0.5);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: glow 2s ease-in-out infinite;
+            line-height: 1.2;
+            white-space: nowrap;
+            max-width: 95vw;
+        }
+
+        /* Segunda línea del mensaje */
+        .valentine-message-line2 {
+            text-align: center;
+            color: white;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            font-size: clamp(1.2rem, 4vw, 2.2rem);
+            font-weight: bold;
+            background: rgba(255,105,180,0.4);
+            padding: clamp(6px, 1.5vh, 15px) clamp(15px, 4vw, 40px);
+            border-radius: 60px;
+            backdrop-filter: blur(8px);
+            border: 2px solid rgba(255,255,255,0.5);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: glow 2s ease-in-out infinite;
+            line-height: 1.2;
+            white-space: nowrap;
+            max-width: 95vw;
+        }
+
+        .valentine-message-line1 span,
+        .valentine-message-line2 span {
+            display: inline-block;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        /* Animaciones individuales para las letras */
+        .valentine-message-line1 span:nth-child(2) { animation-delay: 0.2s; }
+        .valentine-message-line1 span:nth-child(3) { animation-delay: 0.4s; }
+        .valentine-message-line1 span:nth-child(4) { animation-delay: 0.6s; }
+        .valentine-message-line1 span:nth-child(5) { animation-delay: 0.8s; }
+        .valentine-message-line1 span:nth-child(6) { animation-delay: 1s; }
+        .valentine-message-line1 span:nth-child(7) { animation-delay: 1.2s; }
+        .valentine-message-line1 span:nth-child(8) { animation-delay: 1.4s; }
+        .valentine-message-line1 span:nth-child(9) { animation-delay: 1.6s; }
+
+        .valentine-message-line2 span:nth-child(2) { animation-delay: 0.2s; }
+        .valentine-message-line2 span:nth-child(3) { animation-delay: 0.4s; }
+        .valentine-message-line2 span:nth-child(4) { animation-delay: 0.6s; }
+        .valentine-message-line2 span:nth-child(5) { animation-delay: 0.8s; }
+        .valentine-message-line2 span:nth-child(6) { animation-delay: 1s; }
+        .valentine-message-line2 span:nth-child(7) { animation-delay: 1.2s; }
+        .valentine-message-line2 span:nth-child(8) { animation-delay: 1.4s; }
+        .valentine-message-line2 span:nth-child(9) { animation-delay: 1.6s; }
+
+        /* El ramo (envoltorio) */
+        .bouquet-wrapper {
+            position: absolute;
+            bottom: clamp(25px, 8vh, 70px);
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(320px, 80vw);
+            height: clamp(180px, 35vh, 280px);
+            z-index: 10;
+        }
+
+        /* Papel del ramo (cono) */
+        .wrapping-paper {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(260px, 65vw);
+            height: clamp(130px, 25vh, 230px);
+            background: linear-gradient(145deg, #FFF0F5, #FFE4E1);
+            clip-path: polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%);
+            border-radius: 50% 50% 20px 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+            z-index: 11;
+            border: 2px solid rgba(255,255,255,0.6);
+        }
+
+        /* Pliegues del papel */
+        .paper-fold {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(240px, 60vw);
+            height: clamp(120px, 23vh, 210px);
+            background: linear-gradient(90deg, 
+                transparent 0%,
+                rgba(255,255,255,0.2) 20%,
+                transparent 40%,
+                rgba(255,255,255,0.2) 60%,
+                transparent 80%
+            );
+            clip-path: polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%);
+            z-index: 12;
+            pointer-events: none;
+        }
+
+        /* Listón del ramo */
+        .ribbon {
+            position: absolute;
+            bottom: clamp(25px, 6vh, 60px);
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(180px, 45vw);
+            height: clamp(25px, 5vh, 45px);
+            background: linear-gradient(135deg, #FF1493, #FF69B4);
+            border-radius: 25px;
+            box-shadow: 0 5px 20px rgba(255,20,147,0.5);
+            z-index: 13;
+            animation: ribbonShine 3s ease-in-out infinite;
+        }
+
+        .ribbon::before,
+        .ribbon::after {
+            content: '';
+            position: absolute;
+            width: clamp(20px, 5vw, 35px);
+            height: clamp(35px, 8vh, 70px);
+            background: linear-gradient(135deg, #FF1493, #FF69B4);
+            top: -30px;
+            border-radius: 20px;
+        }
+
+        .ribbon::before {
+            left: clamp(10px, 3vw, 25px);
+            transform: rotate(-20deg);
+        }
+
+        .ribbon::after {
+            right: clamp(10px, 3vw, 25px);
+            transform: rotate(20deg);
+        }
+
+        /* Moño del ramo */
+        .bow {
+            position: absolute;
+            bottom: clamp(30px, 9vh, 85px);
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(90px, 22vw);
+            height: clamp(35px, 6vh, 55px);
+            z-index: 14;
+        }
+
+        .bow-center {
+            position: absolute;
+            width: clamp(20px, 5vw, 35px);
+            height: clamp(20px, 5vw, 35px);
+            background: #FF1493;
+            border-radius: 50%;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        }
+
+        .bow-loop {
+            position: absolute;
+            width: clamp(25px, 7vw, 45px);
+            height: clamp(35px, 8vh, 60px);
+            background: linear-gradient(135deg, #FF1493, #FF69B4);
+            border-radius: 50% 50% 30% 30%;
+            top: -8px;
+        }
+
+        .bow-loop.left {
+            left: -8px;
+            transform: rotate(-30deg);
+        }
+
+        .bow-loop.right {
+            right: -8px;
+            transform: rotate(30deg);
+        }
+
+        /* Tallos que sobresalen del ramo */
+        .stems-container {
+            position: absolute;
+            bottom: clamp(40px, 12vh, 110px);
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(280px, 70vw);
+            height: clamp(100px, 20vh, 170px);
+            z-index: 15;
+        }
+
+        .stem-part {
+            position: absolute;
+            bottom: 0;
+            width: clamp(3px, 1.2vw, 5px);
+            height: 0;
+            background: linear-gradient(90deg, #2E7D32, #4CAF50);
+            border-radius: 3px;
+            box-shadow: 0 0 10px rgba(76, 175, 80, 0.3);
+            animation: growStemFromBouquet 1.5s ease-out forwards;
+            transform-origin: bottom center;
+        }
+
+        /* Contenedor de las cabezas de girasol */
+        .flowers-container {
+            position: absolute;
+            bottom: clamp(60px, 20vh, 190px);
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(380px, 88vw);
+            height: clamp(160px, 30vh, 260px);
+            z-index: 20;
+        }
+
+        .sunflower-head {
+            position: absolute;
+            width: clamp(60px, 16vw, 90px);
+            height: clamp(60px, 16vw, 90px);
+            transform: scale(0);
+            animation: bloom 1s ease-out forwards;
+            filter: drop-shadow(0 8px 12px rgba(0,0,0,0.2));
+            transform-origin: center;
+        }
+
+        /* Posiciones de las cabezas de girasol */
+        .sunflower-head:nth-child(1) {
+            bottom: 15%;
+            left: 12%;
+            animation-delay: 1.3s;
+            transform: rotate(-8deg);
+        }
+
+        .sunflower-head:nth-child(2) {
+            bottom: 25%;
+            left: 32%;
+            animation-delay: 1.5s;
+            transform: rotate(2deg) scale(1.1);
+            z-index: 25;
+        }
+
+        .sunflower-head:nth-child(3) {
+            bottom: 10%;
+            left: 52%;
+            animation-delay: 1.7s;
+            transform: rotate(10deg) scale(0.95);
+        }
+
+        .sunflower-head:nth-child(4) {
+            bottom: 30%;
+            left: 5%;
+            animation-delay: 1.9s;
+            transform: rotate(-15deg) scale(1.05);
+            z-index: 30;
+        }
+
+        .sunflower-head:nth-child(5) {
+            bottom: 20%;
+            left: 42%;
+            animation-delay: 2.1s;
+            transform: rotate(5deg) scale(1.15);
+            z-index: 35;
+        }
+
+        .sunflower-head:nth-child(6) {
+            bottom: 25%;
+            left: 68%;
+            animation-delay: 2.3s;
+            transform: rotate(-5deg) scale(0.9);
+        }
+
+        .sunflower-head:nth-child(7) {
+            bottom: 5%;
+            left: 22%;
+            animation-delay: 2.5s;
+            transform: rotate(12deg) scale(1.08);
+        }
+
+        .sunflower-head:nth-child(8) {
+            bottom: 32%;
+            left: 78%;
+            animation-delay: 2.7s;
+            transform: rotate(-12deg) scale(0.98);
+        }
+
+        /* Posiciones de los tallos */
+        .stem-part:nth-child(1) { left: 28%; animation-delay: 0.2s; }
+        .stem-part:nth-child(2) { left: 38%; animation-delay: 0.4s; }
+        .stem-part:nth-child(3) { left: 48%; animation-delay: 0.6s; }
+        .stem-part:nth-child(4) { left: 23%; animation-delay: 0.8s; }
+        .stem-part:nth-child(5) { left: 43%; animation-delay: 1.0s; }
+        .stem-part:nth-child(6) { left: 53%; animation-delay: 1.2s; }
+        .stem-part:nth-child(7) { left: 33%; animation-delay: 1.4s; }
+        .stem-part:nth-child(8) { left: 58%; animation-delay: 1.6s; }
+
+        /* Estructura de la cabeza del girasol */
+        .petals {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            animation: rotate 20s linear infinite;
+        }
+
+        .petal {
+            position: absolute;
+            width: clamp(16px, 5vw, 26px);
+            height: clamp(28px, 8vw, 48px);
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            border-radius: 50% 50% 0 0;
+            transform-origin: bottom center;
+            left: 50%;
+            margin-left: calc(clamp(16px, 5vw, 26px) / -2);
+            top: -12px;
+            box-shadow: 0 4px 12px rgba(255, 215, 0, 0.4);
+        }
+
+        .petal::after {
+            content: '';
+            position: absolute;
+            width: clamp(12px, 3.5vw, 20px);
+            height: clamp(20px, 5.5vw, 36px);
+            background: linear-gradient(135deg, #FFE55C, #FF8C00);
+            border-radius: 50% 50% 0 0;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .center {
+            position: absolute;
+            width: clamp(24px, 7vw, 40px);
+            height: clamp(24px, 7vw, 40px);
+            background: #8B4513;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: inset 0 0 12px #5D3A1A, 0 0 20px #DAA520;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .center::before {
+            content: '';
+            position: absolute;
+            width: clamp(28px, 9vw, 48px);
+            height: clamp(28px, 9vw, 48px);
+            background: radial-gradient(circle, #DAA520 10%, transparent 70%);
+            border-radius: 50%;
+            top: -4px;
+            left: -4px;
+            opacity: 0.6;
+        }
+
+        .seed {
+            position: absolute;
+            width: clamp(3px, 1vw, 5px);
+            height: clamp(5px, 1.5vw, 8px);
+            background: #2C1810;
+            border-radius: 40%;
+            top: 50%;
+            left: 50%;
+            transform-origin: center;
+            box-shadow: 0 0 4px #8B4513;
+        }
+
+        /* Animaciones */
+        @keyframes growStemFromBouquet {
+            0% {
+                height: 0;
+                opacity: 0;
+            }
+            50% {
+                opacity: 0.8;
+            }
+            100% {
+                height: clamp(80px, 20vh, 150px);
+                opacity: 1;
+            }
+        }
+
+        @keyframes bloom {
+            0% {
+                transform: scale(0);
+            }
+            80% {
+                transform: scale(1.1);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: translate(-50%, -50%) scale(1);
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.08);
+            }
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                box-shadow: 0 8px 25px rgba(255,105,180,0.3);
+            }
+            50% {
+                box-shadow: 0 8px 40px rgba(255,105,180,0.7);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-6px);
+            }
+        }
+
+        @keyframes ribbonShine {
+            0%, 100% {
+                filter: brightness(1);
+            }
+            50% {
+                filter: brightness(1.2);
+            }
+        }
+
+        @keyframes sway {
+            0%, 100% {
+                transform: rotate(0deg);
+            }
+            25% {
+                transform: rotate(2deg);
+            }
+            75% {
+                transform: rotate(-2deg);
+            }
+        }
+
+        /* Efectos decorativos */
+        .sparkle {
+            position: absolute;
+            width: clamp(3px, 1.2vw, 7px);
+            height: clamp(3px, 1.2vw, 7px);
+            background: white;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: sparkle 2s ease-in-out infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% {
+                opacity: 0;
+                transform: scale(0);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes floatPollen {
+            0% {
+                opacity: 0;
+                transform: translate(0, 0);
+            }
+            50% {
+                opacity: 0.6;
+            }
+            100% {
+                opacity: 0;
+            }
+        }
+
+        /* Media queries para ajustes finos */
+        @media (max-width: 480px) {
+            .valentine-message-line1 {
+                font-size: 1.1rem;
+                padding: 5px 12px;
+            }
+            .valentine-message-line2 {
+                font-size: 1rem;
+                padding: 5px 12px;
+            }
+            
+            .bow-loop.left {
+                left: -5px;
+            }
+            
+            .bow-loop.right {
+                right: -5px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .valentine-message-line1 {
+                font-size: 0.95rem;
+                padding: 4px 10px;
+            }
+            .valentine-message-line2 {
+                font-size: 0.85rem;
+                padding: 4px 10px;
+            }
+            
+            .sunflower-head {
+                width: 50px;
+                height: 50px;
+            }
+            
+            .petal {
+                width: 14px;
+                height: 24px;
+            }
+        }
+
+        @media (orientation: landscape) and (max-height: 600px) {
+            .messages-container {
+                top: 5px;
+                gap: 3px;
+            }
+            
+            .valentine-message-line1,
+            .valentine-message-line2 {
+                font-size: 0.9rem;
+                padding: 3px 8px;
+            }
+            
+            .bouquet-wrapper {
+                bottom: 5px;
+            }
+            
+            .flowers-container {
+                bottom: 70px;
+            }
+            
+            .sunflower-head {
+                width: 45px;
+                height: 45px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-hearts">
+        <div class="heart" style="top: 10%; left: 5%;">❤️</div>
+        <div class="heart" style="top: 20%; right: 10%;">❤️</div>
+        <div class="heart" style="top: 70%; left: 15%;">❤️</div>
+        <div class="heart" style="top: 40%; right: 20%;">❤️</div>
+        <div class="heart" style="top: 80%; right: 25%;">❤️</div>
+        <div class="heart" style="top: 30%; left: 25%;">❤️</div>
+        <div class="heart" style="top: 60%; left: 30%;">❤️</div>
+        <div class="heart" style="top: 85%; right: 15%;">❤️</div>
+    </div>
+
+    <div class="messages-container">
+        <div class="valentine-message-line1">
+            <span>F</span><span>e</span><span>l</span><span>i</span><span>z</span><span> </span>
+            <span>S</span><span>a</span><span>n</span><span> </span>
+            <span>V</span><span>a</span><span>l</span><span>e</span><span>n</span><span>t</span><span>í</span><span>n</span><span>,</span>
+        </div>
+        <div class="valentine-message-line2">
+            <span>É</span><span>s</span><span>t</span><span>e</span><span> </span>
+            <span>R</span><span>a</span><span>m</span><span>o</span><span> </span>
+            <span>d</span><span>e</span><span> </span>
+            <span>F</span><span>l</span><span>o</span><span>r</span><span>e</span><span>s</span><span> </span>
+            <span>e</span><span>s</span><span> </span>
+            <span>P</span><span>a</span><span>r</span><span>a</span><span> </span>
+            <span>t</span><span>i</span><span>.</span><span> </span>
+            <span>🌻</span>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- El ramo (envoltorio) -->
+        <div class="bouquet-wrapper">
+            <div class="wrapping-paper"></div>
+            <div class="paper-fold"></div>
+            <div class="ribbon"></div>
+            <div class="bow">
+                <div class="bow-loop left"></div>
+                <div class="bow-loop right"></div>
+                <div class="bow-center"></div>
+            </div>
+        </div>
+
+        <!-- Tallos que sobresalen del ramo -->
+        <div class="stems-container">
+            <div class="stem-part"></div>
+            <div class="stem-part"></div>
+            <div class="stem-part"></div>
+            <div class="stem-part"></div>
+            <div class="stem-part"></div>
+            <div class="stem-part"></div>
+            <div class="stem-part"></div>
+            <div class="stem-part"></div>
+        </div>
+
+        <!-- Cabezas de girasol -->
+        <div class="flowers-container">
+            <!-- Girasol 1 -->
+            <div class="sunflower-head">
+                <div class="petals">
+                    <div class="petal" style="transform: rotate(0deg) translateY(-18px);"></div>
+                    <div class="petal" style="transform: rotate(45deg) translateY(-18px);"></div>
+                    <div class="petal" style="transform: rotate(90deg) translateY(-18px);"></div>
+                    <div class="petal" style="transform: rotate(135deg) translateY(-18px);"></div>
+                    <div class="petal" style="transform: rotate(180deg) translateY(-18px);"></div>
+                    <div class="petal" style="transform: rotate(225deg) translateY(-18px);"></div>
+                    <div class="petal" style="transform: rotate(270deg) translateY(-18px);"></div>
+                    <div class="petal" style="transform: rotate(315deg) translateY(-18px);"></div>
+                </div>
+                <div class="center">
+                    <div class="seed" style="transform: rotate(0deg) translate(12px);"></div>
+                    <div class="seed" style="transform: rotate(60deg) translate(12px);"></div>
+                    <div class="seed" style="transform: rotate(120deg) translate(12px);"></div>
+                    <div class="seed" style="transform: rotate(180deg) translate(12px);"></div>
+                    <div class="seed" style="transform: rotate(240deg) translate(12px);"></div>
+                    <div class="seed" style="transform: rotate(300deg) translate(12px);"></div>
+                </div>
+            </div>
+
+            <!-- Girasol 2 -->
+            <div class="sunflower-head">
+                <div class="petals">
+                    <div class="petal" style="transform: rotate(0deg) translateY(-18px);"></div>
+                    <div class="petal" style="transform: rotate(45deg) translateY(-18px);"></div>
+                    <div class="petal" style="transform: rotate(90deg) translateY(-18px);"></div>
+                    <div class="petal" style="transform: rotate(135deg) translateY(-18px);"></div>
+                    <div class="petal" style="transform: rotate(180deg) translateY(-18px);"></div>
+                    <div class="petal" style="transform: rotate(225deg) translateY(-18px);"></div>
+                    <div class="petal" style="transform: rotate(270deg) translateY(-18px);"></div>
+                    <div class="petal" style="transform: rotate(315deg) translateY(-18px);"></div>
+                </div>
+                <div class="center">
+                    <div class="seed" style="transform: rotate(0deg) translate(12px);"></div>
+                    <div class="seed" style="transform: rotate(60deg) translate(12px);"></div>
+                    <div class="seed" style="transform: rotate(120deg) translate(12px);"></div>
+                    <div class="seed" style="transform: rotate(180deg) translate(12px);"></div>
+                    <div class="seed" style="transform: rotate(240deg) translate(12px);"></div>
+                    <div class="seed" style="transform: rotate(300deg) translate(12px);"></div>
+                </div>
+            </div>
+
+            <!-- Girasol 3 -->
+            <div class="sunflower-head">
+                <div class="petals">
+                    <div class="petal" style="transform: rotate(0deg) translateY(-18px);"></div>
+                    <div class="petal" style="transform: rotate(45deg) translateY(-18px);"></div>
+                    <div class="petal" style="transform: rotate(90deg) translateY(-18px);"></div>
+                    <div class="petal" style="transform: rotate(135deg) translateY(-18px);"></div>
+                    <div class="petal" style="transform: rotate(180deg) translateY(-18px);"></div>
+                    <div class="petal" style="transform: rotate(225deg) translateY(-18px);"></div>
+                    <div class="petal" style="transform: rotate(270deg) translateY(-18px);"></div>
+                    <div class="petal" style="transform: rotate(315deg) translateY(-18px);"></div>
+                </div>
+                <div class="center">
+                    <div class="seed" style="transform: rotate(0deg) translate(12px);"></div>
+                    <div class="seed" style="transform: rotate(60deg) translate(12px);"></div>
+                    <div class="seed" style="transform: rotate(120deg) translate(12px);"></div>
+                    <div class="seed" style="transform: rotate(180deg) translate(12px);"></div>
+                    <div class="seed" style="transform: rotate(240deg) translate(12px);"></div>
+                    <div class="seed" style="transform: rotate(300deg) translate(12px);"></div>
+                </div>
+            </div>
+
+            <!-- Girasol 4 -->
+            <div class="sunflower-head">
+                <div class="petals">
+                    <div class="petal" style="transform: rotate(0deg) translateY(-18px);"></div>
+                    <div class="petal" style="transform: rotate(45deg) translateY(-18px);"></div>
+                    <div class="petal" style="transform: rotate(90deg) translateY(-18px);"></div>
+                    <div class="petal" style="transform: rotate(135deg) translateY(-18px);"></div>
+                    <div class="petal" style="transform: rotate(180deg) translateY(-18px);"></div>
+                    <div class="petal" style="transform: rotate(225deg) translateY(-18px);"></div>
+                    <div class="petal" style="transform: rotate(270deg) translateY(-18px);"></div>
+                    <div class="petal" style="transform: rotate(315deg) translateY(-18px);"></div>
+                </div>
+                <div class="center">
+                    <div class="seed" style="transform: rotate(0deg) translate(12px);"></div>
+                    <div class="seed" style="transform: rotate(60deg) translate(12px);"></div>
+                    <div class="seed" style="transform: rotate(120deg) translate(12px);"></div>
+                    <div class="seed" style="transform: rotate(180deg) translate(12px);"></div>
+                    <div class="seed" style="transform: rotate(240deg) translate(12px);"></div>
+                    <div class="seed" style="transform: rotate(300deg) translate(12px);"></div>
+                </div>
+            </div>
+
+            <!-- Girasol 5 -->
+            <div class="sunflower-head">
+                <div class="petals">
+                    <div class="petal" style="transform: rotate(0deg) translateY(-18px);"></div>
+                    <div class="petal" style="transform: rotate(45deg) translateY(-18px);"></div>
+                    <div class="petal" style="transform: rotate(90deg) translateY(-18px);"></div>
+                    <div class="petal" style="transform: rotate(135deg) translateY(-18px);"></div>
+                    <div class="petal" style="transform: rotate(180deg) translateY(-18px);"></div>
+                    <div class="petal" style="transform: rotate(225deg) translateY(-18px);"></div>
+                    <div class="petal" style="transform: rotate(270deg) translateY(-18px);"></div>
+                    <div class="petal" style="transform: rotate(315deg) translateY(-18px);"></div>
+                </div>
+                <div class="center">
+                    <div class="seed" style="transform: rotate(0deg) translate(12px);"></div>
+                    <div class="seed" style="transform: rotate(60deg) translate(12px);"></div>
+                    <div class="seed" style="transform: rotate(120deg) translate(12px);"></div>
+                    <div class="seed" style="transform: rotate(180deg) translate(12px);"></div>
+                    <div class="seed" style="transform: rotate(240deg) translate(12px);"></div>
+                    <div class="seed" style="transform: rotate(300deg) translate(12px);"></div>
+                </div>
+            </div>
+
+            <!-- Girasol 6 -->
+            <div class="sunflower-head">
+                <div class="petals">
+                    <div class="petal" style="transform: rotate(0deg) translateY(-18px);"></div>
+                    <div class="petal" style="transform: rotate(45deg) translateY(-18px);"></div>
+                    <div class="petal" style="transform: rotate(90deg) translateY(-18px);"></div>
+                    <div class="petal" style="transform: rotate(135deg) translateY(-18px);"></div>
+                    <div class="petal" style="transform: rotate(180deg) translateY(-18px);"></div>
+                    <div class="petal" style="transform: rotate(225deg) translateY(-18px);"></div>
+                    <div class="petal" style="transform: rotate(270deg) translateY(-18px);"></div>
+                    <div class="petal" style="transform: rotate(315deg) translateY(-18px);"></div>
+                </div>
+                <div class="center">
+                    <div class="seed" style="transform: rotate(0deg) translate(12px);"></div>
+                    <div class="seed" style="transform: rotate(60deg) translate(12px);"></div>
+                    <div class="seed" style="transform: rotate(120deg) translate(12px);"></div>
+                    <div class="seed" style="transform: rotate(180deg) translate(12px);"></div>
+                    <div class="seed" style="transform: rotate(240deg) translate(12px);"></div>
+                    <div class="seed" style="transform: rotate(300deg) translate(12px);"></div>
+                </div>
+            </div>
+
+            <!-- Girasol 7 -->
+            <div class="sunflower-head">
+                <div class="petals">
+                    <div class="petal" style="transform: rotate(0deg) translateY(-18px);"></div>
+                    <div class="petal" style="transform: rotate(45deg) translateY(-18px);"></div>
+                    <div class="petal" style="transform: rotate(90deg) translateY(-18px);"></div>
+                    <div class="petal" style="transform: rotate(135deg) translateY(-18px);"></div>
+                    <div class="petal" style="transform: rotate(180deg) translateY(-18px);"></div>
+                    <div class="petal" style="transform: rotate(225deg) translateY(-18px);"></div>
+                    <div class="petal" style="transform: rotate(270deg) translateY(-18px);"></div>
+                    <div class="petal" style="transform: rotate(315deg) translateY(-18px);"></div>
+                </div>
+                <div class="center">
+                    <div class="seed" style="transform: rotate(0deg) translate(12px);"></div>
+                    <div class="seed" style="transform: rotate(60deg) translate(12px);"></div>
+                    <div class="seed" style="transform: rotate(120deg) translate(12px);"></div>
+                    <div class="seed" style="transform: rotate(180deg) translate(12px);"></div>
+                    <div class="seed" style="transform: rotate(240deg) translate(12px);"></div>
+                    <div class="seed" style="transform: rotate(300deg) translate(12px);"></div>
+                </div>
+            </div>
+
+            <!-- Girasol 8 -->
+            <div class="sunflower-head">
+                <div class="petals">
+                    <div class="petal" style="transform: rotate(0deg) translateY(-18px);"></div>
+                    <div class="petal" style="transform: rotate(45deg) translateY(-18px);"></div>
+                    <div class="petal" style="transform: rotate(90deg) translateY(-18px);"></div>
+                    <div class="petal" style="transform: rotate(135deg) translateY(-18px);"></div>
+                    <div class="petal" style="transform: rotate(180deg) translateY(-18px);"></div>
+                    <div class="petal" style="transform: rotate(225deg) translateY(-18px);"></div>
+                    <div class="petal" style="transform: rotate(270deg) translateY(-18px);"></div>
+                    <div class="petal" style="transform: rotate(315deg) translateY(-18px);"></div>
+                </div>
+                <div class="center">
+                    <div class="seed" style="transform: rotate(0deg) translate(12px);"></div>
+                    <div class="seed" style="transform: rotate(60deg) translate(12px);"></div>
+                    <div class="seed" style="transform: rotate(120deg) translate(12px);"></div>
+                    <div class="seed" style="transform: rotate(180deg) translate(12px);"></div>
+                    <div class="seed" style="transform: rotate(240deg) translate(12px);"></div>
+                    <div class="seed" style="transform: rotate(300deg) translate(12px);"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Crear efecto de brillo alrededor del ramo
+            for(let i = 0; i < 20; i++) {
+                createSparkle();
+            }
+
+            function createSparkle() {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                
+                const angle = (Math.random() * Math.PI * 2);
+                const radius = Math.min(window.innerWidth, window.innerHeight) * 0.25 + Math.random() * 120;
+                const x = Math.cos(angle) * radius;
+                const y = Math.sin(angle) * radius;
+                
+                sparkle.style.left = `calc(50% + ${x}px)`;
+                sparkle.style.top = `calc(50% + ${y}px)`;
+                sparkle.style.animationDelay = `${Math.random() * 2}s`;
+                
+                document.querySelector('.container').appendChild(sparkle);
+            }
+
+            // Efecto de viento suave en las cabezas
+            const flowerHeads = document.querySelectorAll('.sunflower-head');
+            
+            flowerHeads.forEach(head => {
+                head.style.animation += ', sway 6s ease-in-out infinite';
+            });
+
+            // Crear algunas partículas de polen
+            const flowersContainer = document.querySelector('.flowers-container');
+            
+            for(let i = 0; i < 12; i++) {
+                const pollen = document.createElement('div');
+                pollen.style.cssText = `
+                    position: absolute;
+                    width: clamp(2px, 0.8vw, 3px);
+                    height: clamp(2px, 0.8vw, 3px);
+                    background: #FFD700;
+                    border-radius: 50%;
+                    pointer-events: none;
+                    opacity: 0;
+                    animation: floatPollen 4s ease-in-out infinite;
+                    animation-delay: ${Math.random() * 3}s;
+                    left: ${Math.random() * 90}%;
+                    bottom: ${Math.random() * 80}%;
+                    z-index: 30;
+                `;
+                
+                flowersContainer.appendChild(pollen);
+            }
+
+            // Agregar estilo para floatPollen si no existe
+            if (!document.querySelector('style#pollen-style')) {
+                const style = document.createElement('style');
+                style.id = 'pollen-style';
+                style.textContent = `
+                    @keyframes floatPollen {
+                        0% {
+                            opacity: 0;
+                            transform: translate(0, 0);
+                        }
+                        50% {
+                            opacity: 0.6;
+                            transform: translate(${(Math.random() - 0.5) * 25}px, ${Math.random() * -25}px);
+                        }
+                        100% {
+                            opacity: 0;
+                            transform: translate(${(Math.random() - 0.5) * 50}px, ${Math.random() * -50}px);
+                        }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+        });
+
+        // Actualizar posición de los brillos al cambiar tamaño de pantalla
+        window.addEventListener('resize', function() {
+            const sparkles = document.querySelectorAll('.sparkle');
+            sparkles.forEach(sparkle => sparkle.remove());
+            
+            for(let i = 0; i < 20; i++) {
+                createSparkle();
+            }
+        });
+    </script>
+</body>
+</html>

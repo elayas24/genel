@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💌 Mensaje de Amor 💌</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #FF69B4 0%, #FF1493 100%);
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Lluvia de corazones */
+        .hearts-rain {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart-rain {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 20px;
+            animation: fall linear infinite;
+            pointer-events: none;
+            text-shadow: 0 0 10px rgba(255,255,255,0.5);
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        .container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+        }
+
+        /* Mensaje principal */
+        .message-container {
+            position: absolute;
+            top: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            z-index: 20;
+            pointer-events: none;
+        }
+
+        .message {
+            color: white;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            font-size: clamp(2rem, 8vw, 4rem);
+            font-weight: bold;
+            line-height: 1.4;
+            background: rgba(255,255,255,0.2);
+            padding: 20px 40px;
+            border-radius: 60px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,255,255,0.5);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: glow 2s ease-in-out infinite;
+            white-space: nowrap;
+        }
+
+        .message span {
+            display: inline-block;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        .message span:nth-child(2) { animation-delay: 0.2s; }
+        .message span:nth-child(3) { animation-delay: 0.4s; }
+        .message span:nth-child(4) { animation-delay: 0.6s; }
+        .message span:nth-child(5) { animation-delay: 0.8s; }
+        .message span:nth-child(6) { animation-delay: 1s; }
+        .message span:nth-child(7) { animation-delay: 1.2s; }
+        .message span:nth-child(8) { animation-delay: 1.4s; }
+        .message span:nth-child(9) { animation-delay: 1.6s; }
+
+        /* Sobre interactivo */
+        .envelope-container {
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            animation: float 3s ease-in-out infinite;
+            z-index: 30;
+        }
+
+        .envelope-container:hover {
+            transform: scale(1.05);
+        }
+
+        .envelope-container:active {
+            transform: scale(0.95);
+        }
+
+        .envelope {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            background: #FFE4E1;
+            border-radius: 20px 20px 10px 10px;
+            box-shadow: 0 20px 30px rgba(0,0,0,0.3);
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        /* Solapa del sobre */
+        .flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 0;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-top: 100px solid #FFB6C1;
+            z-index: 3;
+            transition: transform 0.3s ease;
+        }
+
+        .envelope-container:hover .flap {
+            transform: rotateX(20deg);
+        }
+
+        /* Cuerpo del sobre */
+        .body {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 170px;
+            background: #FFE4E1;
+            border-radius: 0 0 10px 10px;
+            z-index: 1;
+        }
+
+        /* Corazón en el sobre */
+        .heart-envelope {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 60px;
+            color: #FF1493;
+            text-shadow: 0 5px 15px rgba(255,20,147,0.5);
+            z-index: 4;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        /* Sombra del sobre */
+        .shadow {
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 280px;
+            height: 20px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 50%;
+            filter: blur(5px);
+            z-index: -1;
+        }
+
+        /* Texto del botón */
+        .button-text {
+            position: absolute;
+            bottom: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            background: rgba(255,255,255,0.3);
+            padding: 8px 20px;
+            border-radius: 30px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,255,255,0.5);
+            white-space: nowrap;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        /* Animaciones */
+        @keyframes glow {
+            0%, 100% {
+                box-shadow: 0 10px 30px rgba(255,105,180,0.3);
+            }
+            50% {
+                box-shadow: 0 10px 50px rgba(255,105,180,0.7);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: translate(-50%, -50%) scale(1);
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.1);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 0.8;
+                transform: translateX(-50%) scale(1);
+            }
+            50% {
+                opacity: 1;
+                transform: translateX(-50%) scale(1.05);
+            }
+        }
+
+        /* Media queries para responsividad */
+        @media (max-width: 480px) {
+            .message {
+                font-size: 1.5rem;
+                padding: 15px 25px;
+            }
+
+            .envelope {
+                width: 250px;
+                height: 160px;
+            }
+
+            .flap {
+                border-left: 125px solid transparent;
+                border-right: 125px solid transparent;
+                border-top: 80px solid #FFB6C1;
+            }
+
+            .body {
+                height: 140px;
+            }
+
+            .heart-envelope {
+                font-size: 50px;
+            }
+
+            .shadow {
+                width: 230px;
+            }
+
+            .button-text {
+                font-size: 16px;
+                padding: 6px 15px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .message {
+                font-size: 1.2rem;
+                padding: 10px 20px;
+            }
+
+            .envelope {
+                width: 220px;
+                height: 140px;
+            }
+
+            .flap {
+                border-left: 110px solid transparent;
+                border-right: 110px solid transparent;
+                border-top: 70px solid #FFB6C1;
+            }
+
+            .body {
+                height: 120px;
+            }
+
+            .heart-envelope {
+                font-size: 40px;
+            }
+        }
+
+        @media (orientation: landscape) and (max-height: 600px) {
+            .message {
+                font-size: 1.2rem;
+                padding: 8px 16px;
+                top: 10px;
+            }
+
+            .envelope {
+                width: 220px;
+                height: 140px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Lluvia de corazones -->
+    <div class="hearts-rain" id="heartsRain"></div>
+
+    <div class="message-container">
+        <div class="message">
+            <span>H</span><span>O</span><span>L</span><span>A</span><span> </span>
+            <span>A</span><span>M</span><span>O</span><span>R</span><span></span>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Sobre interactivo (botón) -->
+        <div class="envelope-container" onclick="window.location.href='girasoles.html'" style="cursor: pointer;">
+            <div class="envelope">
+                <div class="flap"></div>
+                <div class="body"></div>
+                <div class="heart-envelope">❤️</div>
+            </div>
+            <div class="shadow"></div>
+            <div class="button-text">💌 TENGO UN MENSAJE PARA TI 💌</div>
+        </div>
+    </div>
+
+    <script>
+        // Lluvia de corazones
+        function createHearts() {
+            const heartsRain = document.getElementById('heartsRain');
+            const numberOfHearts = 50; // Número de corazones
+
+            for (let i = 0; i < numberOfHearts; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart-rain';
+                heart.innerHTML = '❤️';
+                
+                // Posición inicial aleatoria
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.top = -Math.random() * 20 + '%';
+                
+                // Tamaño aleatorio
+                const size = Math.random() * 30 + 15;
+                heart.style.fontSize = size + 'px';
+                
+                // Duración de la animación aleatoria (entre 3 y 8 segundos)
+                const duration = Math.random() * 5 + 3;
+                heart.style.animationDuration = duration + 's';
+                
+                // Retraso aleatorio
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                
+                // Opacidad aleatoria
+                heart.style.opacity = Math.random() * 0.5 + 0.3;
+                
+                // Rotación aleatoria
+                heart.style.transform = `rotate(${Math.random() * 360}deg)`;
+                
+                heartsRain.appendChild(heart);
+            }
+        }
+
+        // Crear corazones al cargar la página
+        window.onload = createHearts;
+
+        // Crear corazones adicionales periódicamente (efecto continuo)
+        setInterval(() => {
+            const heartsRain = document.getElementById('heartsRain');
+            const heart = document.createElement('div');
+            heart.className = 'heart-rain';
+            heart.innerHTML = '❤️';
+            
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.top = '-10%';
+            
+            const size = Math.random() * 30 + 15;
+            heart.style.fontSize = size + 'px';
+            
+            const duration = Math.random() * 5 + 3;
+            heart.style.animationDuration = duration + 's';
+            
+            heart.style.opacity = Math.random() * 0.5 + 0.3;
+            heart.style.transform = `rotate(${Math.random() * 360}deg)`;
+            
+            heartsRain.appendChild(heart);
+            
+            // Eliminar corazones después de que terminen su animación
+            setTimeout(() => {
+                heart.remove();
+            }, duration * 1000);
+        }, 500); // Nuevo corazón cada 500ms
+    </script>
+</body>
+</html>
